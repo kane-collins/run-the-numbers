@@ -25,19 +25,19 @@ const XC_EURO_MEDALS = {
   ],
   individual: [
     { year: 1994, key: "Senior Women", medal: "Gold",   athlete: "Catherina McKiernan" },
-    { year: 1998, key: "U20 Men",      medal: "Bronze", athlete: null },
+    { year: 1998, key: "U20 Men",      medal: "Bronze", athlete: "Gareth Turnbull" },
     { year: 2006, key: "U23 Women",    medal: "Silver", athlete: "Fionnuala Britton" },
     { year: 2011, key: "Senior Women", medal: "Gold",   athlete: "Fionnuala Britton" },
     { year: 2012, key: "Senior Women", medal: "Gold",   athlete: "Fionnuala Britton" },
-    { year: 2019, key: "U20 Men",      medal: "Bronze", athlete: null },
-    { year: 2019, key: "U23 Women",    medal: "Bronze", athlete: null },
-    { year: 2021, key: "U23 Men",      medal: "Silver", athlete: null },
-    { year: 2022, key: "U20 Men",      medal: "Silver", athlete: null },
-    { year: 2022, key: "U20 Men",      medal: "Bronze", athlete: null },
-    { year: 2023, key: "U20 Men",      medal: "Bronze", athlete: null },
-    { year: 2024, key: "U23 Men",      medal: "Silver", athlete: null },
-    { year: 2025, key: "U23 Women",    medal: "Gold",   athlete: null },
-    { year: 2025, key: "U20 Women",    medal: "Bronze", athlete: null }
+    { year: 2019, key: "U20 Men",      medal: "Bronze", athlete: "Efrem Gidey" },
+    { year: 2019, key: "U23 Women",    medal: "Bronze", athlete: "Stephanie Cotter" },
+    { year: 2021, key: "U23 Men",      medal: "Silver", athlete: "Darragh McElhinney" },
+    { year: 2022, key: "U20 Men",      medal: "Silver", athlete: "Nick Griggs" },
+    { year: 2022, key: "U20 Men",      medal: "Bronze", athlete: "Dean Casey" },
+    { year: 2023, key: "U20 Men",      medal: "Bronze", athlete: "Nick Griggs" },
+    { year: 2024, key: "U23 Men",      medal: "Silver", athlete: "Nick Griggs" },
+    { year: 2025, key: "U23 Men",      medal: "Gold",   athlete: "Nick Griggs" },
+    { year: 2025, key: "U20 Women",    medal: "Bronze", athlete: "Emma Hickey" }
   ]
 };
 
