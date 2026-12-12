@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ireland's medals at the European Cross Country Championships</title>
+<style>
+  :root {
+    --bg: #FBF7F0; --ink: #2B2622; --muted: #6E655C; --band: #F1E5D0;
+    --rule: #A89C8E; --dot: #C9BFB2; --tip-bg: #2B2622; --tip-ink: #FBF7F0;
+    --gold: #E3B93C;   --gold-rim: #B38B17;
+    --silver: #C4C4C4; --silver-rim: #8F8F8F;
+    --bronze: #C98A55; --bronze-rim: #955C2E;
+  }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 16px 64px; }
+
+  /* ---- Chart (everything below is scoped to .xcm) ---- */
+  .xcm { position: relative; margin: 0 0 56px; }
+  .xcm h2 { margin: 0 0 4px; font-size: 1.6rem; line-height: 1.2; }
+  .xcm .xcm-sub { margin: 0; font-size: 1rem; }
+  .xcm .xcm-hint { margin: 2px 0 0; font-size: .875rem; color: var(--muted); }
+  .xcm .xcm-legend { display: flex; gap: 18px; justify-content: center; margin: 14px 0 6px;
+                     font-size: .9rem; flex-wrap: wrap; }
+  .xcm .xcm-legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .xcm .xcm-legend i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid; display: inline-block; }
+  .xcm .xcm-note { margin: 6px 0 0; font-size: .8125rem; color: var(--muted); }
+  .xcm svg { display: block; overflow: visible; }
+  .xcm .yr  { font-size: 11px; fill: var(--ink); text-anchor: middle; }
+  .xcm .lab { font-size: 9.5px; font-weight: 700; fill: var(--ink); text-anchor: middle; pointer-events: none; }
+  .xcm .mk  { font-size: 11px; fill: var(--muted); }
+  .xcm .coin { cursor: pointer; outline: none; }
+  .xcm .coin circle { stroke-width: 2; transition: stroke-width .12s; }
+  .xcm .coin:hover circle, .xcm .coin:focus-visible circle, .xcm .coin.on circle { stroke-width: 3.5; }
+  .xcm .coin:focus-visible circle { stroke: var(--ink); }
+  .xcm .Gold   circle { fill: var(--gold);   stroke: var(--gold-rim); }
+  .xcm .Silver circle { fill: var(--silver); stroke: var(--silver-rim); }
+  .xcm .Bronze circle { fill: var(--bronze); stroke: var(--bronze-rim); }
+
+  .xcm .xcm-tip { position: absolute; z-index: 5; pointer-events: none; opacity: 0;
+                  background: var(--tip-bg); color: var(--tip-ink); border-radius: 8px;
+                  padding: 9px 12px; font-size: .875rem; line-height: 1.4; max-width: 260px;
+                  box-shadow: 0 4px 14px rgba(43,38,34,.25); transition: opacity .1s; }
+  .xcm .xcm-tip.show { opacity: 1; }
+  .xcm .xcm-tip b { display: block; font-size: .9375rem; }
+  .xcm .xcm-tip .t-medal { display: flex; align-items: center; gap: 6px; margin: 2px 0 4px; }
+  .xcm .xcm-tip .t-medal i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid; display: inline-block; }
+  .xcm .xcm-tip .t-names { color: #E9E1D5; }
+  .xcm .xcm-tip small { display: block; margin-top: 4px; color: #C9BFB2; }
+</style>
+</head>
+<body>
+<main>
+  <figure class="xcm" id="xcm-team" data-event="team" style="margin-left:0;margin-right:0">
+    <h2>Ireland's team medals</h2>
+    <p class="xcm-sub"></p>
+    <p class="xcm-hint">Hover over (or tap) a medal to see the scoring athletes.</p>
+    <div class="xcm-legend"></div>
+    <div class="xcm-plot"></div>
+    <p class="xcm-note"></p>
+    <div class="xcm-tip" role="tooltip"></div>
+  </figure>
+
+  <figure class="xcm" id="xcm-ind" data-event="individual" style="margin-left:0;margin-right:0">
+    <h2>Ireland's individual medals</h2>
+    <p class="xcm-sub"></p>
+    <p class="xcm-hint">Hover over (or tap) a medal for details.</p>
+    <div class="xcm-legend"></div>
+    <div class="xcm-plot"></div>
+    <p class="xcm-note"></p>
+    <div class="xcm-tip" role="tooltip"></div>
+  </figure>
+</main>
+
+<!-- DATA: regenerate from R with the write_json() snippet and paste the file contents here.
+     athletes: scorers on a team medal.  athlete: individual medallist (null if unknown). -->
+<script type="application/json" id="xc-data">
+{
+ "team": [
+  {"year":1999,"key":"U20 Men","medal":"Bronze","athletes":["Murray","Keane","Smyth"]},
+  {"year":2000,"key":"Senior Men","medal":"Bronze","athletes":["Matthews","Power","Turnbull","Kelly"]},
+  {"year":2003,"key":"Senior Women","medal":"Silver","athletes":["O'Sullivan","Ryan","Keenan-Buckley","McKiernan"]},
+  {"year":2004,"key":"U20 Men","medal":"Silver","athletes":["Christie","Ledwith","Darcy","McCarthy"]},
+  {"year":2010,"key":"U23 Men","medal":"Gold","athletes":["McCarthy","O'Neill","Mulhare","Rooney"]},
+  {"year":2012,"key":"Senior Women","medal":"Gold","athletes":["McCormack","Byrne","Hutchinson","Lee"]},
+  {"year":2014,"key":"Senior Women","medal":"Bronze","athletes":["McCormack","Treacy","Finn","McGlynn"]},
+  {"year":2015,"key":"Senior Women","medal":"Bronze","athletes":["McCormack","Lee","Crowley","Durkan"]},
+  {"year":2019,"key":"Senior Women","medal":"Silver","athletes":["McCormack","Richardson","Mageean"]},
+  {"year":2019,"key":"U23 Women","medal":"Silver","athletes":["Cotter","E. Flanagan","R. Flanagan"]},
+  {"year":2021,"key":"U23 Men","medal":"Gold","athletes":["McElhinney","Kilrehill","Power"]},
+  {"year":2021,"key":"U20 Men","medal":"Silver","athletes":["Laadjel","Casey","Griggs"]},
+  {"year":2022,"key":"U20 Men","medal":"Silver","athletes":["Griggs","Casey","McGinley"]},
+  {"year":2022,"key":"Senior Women","medal":"Bronze","athletes":["E. Flanagan","R. Flanagan","Mulhare"]},
+  {"year":2022,"key":"U23 Men","medal":"Bronze","athletes":["Gidey","Kilrehill","McEvoy"]},
+  {"year":2023,"key":"U20 Men","medal":"Gold","athletes":["Griggs","Murphy","Stafford"]},
+  {"year":2025,"key":"U23 Men","medal":"Gold","athletes":["Griggs","Morgan","Murphy"]},
+  {"year":2025,"key":"Senior Men","medal":"Silver","athletes":["O'Leary","Fay","Dalton"]}
+ ],
+ "individual": [
+  {"year":1994,"key":"Senior Women","medal":"Gold","athlete":"Catherina McKiernan"},
+  {"year":1998,"key":"U20 Men","medal":"Bronze","athlete":null},
+  {"year":2006,"key":"U23 Women","medal":"Silver","athlete":"Fionnuala Britton"},
+  {"year":2011,"key":"Senior Women","medal":"Gold","athlete":"Fionnuala Britton"},
+  {"year":2012,"key":"Senior Women","medal":"Gold","athlete":"Fionnuala Britton"},
+  {"year":2019,"key":"U20 Men","medal":"Bronze","athlete":null},
+  {"year":2019,"key":"U23 Women","medal":"Bronze","athlete":null},
+  {"year":2021,"key":"U23 Men","medal":"Silver","athlete":null},
+  {"year":2022,"key":"U20 Men","medal":"Silver","athlete":null},
+  {"year":2022,"key":"U20 Men","medal":"Bronze","athlete":null},
+  {"year":2023,"key":"U20 Men","medal":"Bronze","athlete":null},
+  {"year":2024,"key":"U23 Men","medal":"Silver","athlete":null},
+  {"year":2025,"key":"U23 Women","medal":"Gold","athlete":null},
+  {"year":2025,"key":"U20 Women","medal":"Bronze","athlete":null}
+ ]
+}
+</script>
+
+<script>
+(function () {
+  var FIRST = 1994, LAST = 2025, SKIP = [2020], SINCE = 2019;
+  var MARKERS = { 1997: "U20 races added", 2006: "U23 races added" };
+  var NOTE = "Counts the exhibition races of 1996 (U20) and 2006 (U23).";
+  var MINCOL = 42, COL = MINCOL, STEP = 38, R = 16.5;
+  var ORDER = { Gold: 0, Silver: 1, Bronze: 2 };
+  var DATA = JSON.parse(document.getElementById("xc-data").textContent);
+
+  var YEARS = [];
+  for (var y = FIRST; y <= LAST; y++) if (SKIP.indexOf(y) < 0) YEARS.push(y);
+
+  var NS = "http://www.w3.org/2000/svg";
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function abbr(key) { var p = key.split(" "); return [p[0] === "Senior" ? "Sr" : p[0], p[1].charAt(0)]; }
+  function label(m, event) {
+    return (event === "team" ? "Team " : "Individual ") + m.medal.toLowerCase();
+  }
+
+  function setup(fig) {
+    var event = fig.getAttribute("data-event");
+    var items = DATA[event].slice().sort(function (a, b) {
+      return a.year - b.year || ORDER[a.medal] - ORDER[b.medal] || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
+    });
+    var by = {};
+    items.forEach(function (m, i) { m.i = i; (by[m.year] = by[m.year] || []).push(m); });
+
+    var since = items.filter(function (m) { return m.year >= SINCE; }).length;
+    var before = items.length - since;
+    var nSince = YEARS.filter(function (y) { return y >= SINCE; }).length;
+    var nBefore = YEARS.length - nSince;
+    fig.querySelector(".xcm-sub").textContent =
+      since + " medals in the " + nSince + " championships since " + SINCE +
+      ", against " + before + " in the " + nBefore + " before";
+    fig.querySelector(".xcm-note").textContent = NOTE;
+    fig.querySelector(".xcm-legend").innerHTML = ["Gold", "Silver", "Bronze"].map(function (m) {
+      return '<span><i style="background:var(--' + m.toLowerCase() + ');border-color:var(--' +
+        m.toLowerCase() + '-rim)"></i>' + m + "</span>";
+    }).join("");
+
+    var host = fig.querySelector(".xcm-plot");
+    var tip = fig.querySelector(".xcm-tip");
+    var pinned = null;
+
+    function show(g) {
+      var m = items[+g.getAttribute("data-i")];
+      var rim = "var(--" + m.medal.toLowerCase() + "-rim)", fill = "var(--" + m.medal.toLowerCase() + ")";
+      var html = "<b>" + m.year + " · " + esc(m.key) + "</b>" +
+        '<span class="t-medal"><i style="background:' + fill + ";border-color:" + rim + '"></i>' +
+        esc(label(m, event)) + "</span>";
+      if (event === "team") {
+        html += '<span class="t-names">' + (m.athletes && m.athletes.length
+          ? esc(m.athletes.join(", ")) : "Scorers not available") + "</span>";
+        if (m.confirmed === false) html += "<small>Scorers inferred from finishing places.</small>";
+      } else if (m.athlete) {
+        html += '<span class="t-names">' + esc(m.athlete) + "</span>";
+      }
+      tip.innerHTML = html;
+      var f = fig.getBoundingClientRect(), c = g.querySelector("circle").getBoundingClientRect();
+      var cx = c.left + c.width / 2 - f.left, top = c.top - f.top, w = tip.offsetWidth, h = tip.offsetHeight;
+      var left = Math.max(w / 2 + 4, Math.min(f.width - w / 2 - 4, cx));
+      var above = top - h - 10 > 0;
+      tip.style.left = left + "px";
+      tip.style.top = (above ? top - h - 10 : c.bottom - f.top + 10) + "px";
+      tip.style.transform = "translateX(-50%)";
+      tip.classList.add("show");
+    }
+    function hide() {
+      tip.classList.remove("show");
+      var on = host.querySelector(".coin.on"); if (on) on.classList.remove("on");
+      pinned = null;
+    }
+    function coinOf(t) { while (t && t !== host) { if (t.classList && t.classList.contains("coin")) return t; t = t.parentNode; } return null; }
+
+    host.addEventListener("mouseover", function (e) { var g = coinOf(e.target); if (g && !pinned) show(g); });
+    host.addEventListener("mouseout",  function (e) { if (coinOf(e.target) && !pinned) hide(); });
+    host.addEventListener("focusin",   function (e) { var g = coinOf(e.target); if (g) show(g); });
+    host.addEventListener("focusout",  function ()  { if (!pinned) hide(); });
+    host.addEventListener("click", function (e) {           // tap on touch screens
+      var g = coinOf(e.target);
+      if (g && g !== pinned) { hide(); pinned = g; g.classList.add("on"); show(g); e.stopPropagation(); }
+      else hide();
+    });
+    document.addEventListener("click", function (e) { if (!fig.contains(e.target)) hide(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+
+    function draw() {
+      hide();
+      var avail = host.clientWidth || 600, n = YEARS.length;
+      var perRow = Math.max(6, Math.min(n, Math.floor((avail - 4) / MINCOL)));
+      var rows = Math.ceil(n / perRow); perRow = Math.ceil(n / rows);
+      COL = Math.max(MINCOL, Math.min(58, Math.floor((avail - 4) / perRow)));   // use spare width
+      var W = perRow * COL + 4, y = 0, out = [];
+      for (var r = 0; r < rows; r++) {
+        var ys = YEARS.slice(r * perRow, (r + 1) * perRow);
+        var stack = Math.max.apply(null, [1].concat(ys.map(function (yy) { return (by[yy] || []).length; })));
+        var hasMk = ys.some(function (yy) { return MARKERS[yy]; });
+        var top = y + (hasMk ? 24 : 8), base = top + stack * STEP;
+        var first = ys.findIndex(function (yy) { return yy >= SINCE; });
+        if (first >= 0) out.push('<rect x="' + (2 + first * COL) + '" y="' + (top - 8) + '" width="' +
+          ((ys.length - first) * COL) + '" height="' + (base - top + 14) + '" fill="var(--band)"/>');
+        ys.forEach(function (yy, k) {
+          if (MARKERS[yy]) {
+            var x = 2 + k * COL;
+            out.push('<line x1="' + x + '" x2="' + x + '" y1="' + (y + 6) + '" y2="' + base +
+              '" stroke="var(--rule)" stroke-dasharray="1 3" stroke-width="1.4"/>');
+            out.push('<text class="mk" x="' + (x + 5) + '" y="' + (y + 16) + '">' + MARKERS[yy] + "</text>");
+          }
+        });
+        out.push('<line x1="2" x2="' + (2 + ys.length * COL) + '" y1="' + (base + 3) + '" y2="' + (base + 3) +
+          '" stroke="var(--ink)" stroke-width="1.2"/>');
+        ys.forEach(function (yy, k) {
+          var cx = 2 + k * COL + COL / 2;
+          out.push('<text class="yr" x="' + cx + '" y="' + (base + 20) + '">' + yy + "</text>");
+          var list = by[yy] || [];
+          if (!list.length) out.push('<circle cx="' + cx + '" cy="' + (base - STEP / 2) + '" r="3.2" fill="var(--dot)"/>');
+          list.forEach(function (m, j) {
+            var cy = base - STEP * (j + .5), a = abbr(m.key);
+            var aria = yy + " " + m.key + " " + label(m, event) +
+              (event === "team" && m.athletes ? ": " + m.athletes.join(", ") : (m.athlete ? ": " + m.athlete : ""));
+            out.push('<g class="coin ' + m.medal + '" tabindex="0" role="img" data-i="' + m.i +
+              '" aria-label="' + esc(aria) + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + R + '"/>' +
+              '<text class="lab" x="' + cx + '" y="' + (cy - 1) + '">' + a[0] + "</text>" +
+              '<text class="lab" x="' + cx + '" y="' + (cy + 10) + '">' + a[1] + "</text></g>");
+          });
+        });
+        y = base + 34;
+      }
+      host.innerHTML = '<svg width="' + W + '" height="' + (y - 14) + '" viewBox="0 0 ' + W + " " + (y - 14) +
+        '" role="group" aria-label="' + esc(fig.querySelector("h2").textContent) + '">' + out.join("") + "</svg>";
+    }
+    draw();
+    var last = host.clientWidth, t;
+    new ResizeObserver(function () {
+      if (host.clientWidth === last) return;
+      last = host.clientWidth; cancelAnimationFrame(t); t = requestAnimationFrame(draw);
+    }).observe(host);
+  }
+
+  document.querySelectorAll(".xcm").forEach(setup);
+})();
+</script>
+</body>
+</html>

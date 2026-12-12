@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Run the Numbers">
+  <meta property="og:title" content="Not a Fluke: Ireland at Eurocross">
+  <meta property="og:description" content="Ireland has medalled at every European Cross Country Championships since 2019. Luck, a rule change, home advantage, or something more durable?">
+  <meta property="og:url" content="https://runthenumbers.ie/article-euroxc.html">
+  <meta property="og:image" content="https://runthenumbers.ie/images/euroxc.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Not a Fluke: Ireland at Eurocross · Run the Numbers</title>
+  <meta name="description" content="Ireland has medalled at every European Cross Country Championships since 2019. Luck, a rule change, home advantage, or something more durable?">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .chart-image-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      padding: 8px;
+    }
+    .chart-image-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+    .article-main { padding-bottom: 12px; }
+    .prose h2 { scroll-margin-top: 84px; }
+    @media (max-width: 640px) {
+      .article-head { padding-top: 52px; }
+      .chart-block { margin: 2.1em auto; }
+      .chart-image-wrap { padding: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">Run the <span>Numbers</span></a>
+      <nav aria-label="Main">
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-main">
+    <div class="article-head">
+      <a class="back-link" href="index.html">← All articles</a>
+      <p class="eyebrow">Athletics</p>
+      <h1>Not a Fluke: Ireland at Eurocross</h1>
+      <p class="dek">Ireland has medalled at every European Cross Country Championships since 2019. Is that luck, a rule change, a bit of home advantage, or something more durable?</p>
+      <div class="byline">By Kane Collins · 12 Dec 2026 · 7 min read</div>
+    </div>
+
+    <div class="prose"><p>It is the 12th of December 2021, and roughly 7,000 people have made their way to a muddy field to watch some distance running. Most of us had not been to a major sporting event in nearly two years, so the crowd was rather receptive.</p></div>
+    <div class="prose"><p>What they saw was surely one of the greatest days of Irish athletics history, certainly one of the greatest on home soil: team medals for the U23 men and the U20 men, and an individual medal for Darragh McElhinney. </p></div>
+    <div class="prose"><p>It felt like the start of something. Ireland has now medalled at every championship since 2019, which is exactly the sort of thing that merits some further investigation. Feelings are cheap, and this is a website about numbers, so let's find out whether Irish success at Eurocross is real and, if it is, where it comes from.</p></div>
+    <div class="prose"><p>Along the way, we'll put a few things that fans may suppose to the test: that it's down to a rule change or that it's down to home advantage. (Spoiler: the real explanation is a bit less dramatic, and a lot more encouraging.)</p></div>
+
+    <div class="prose"><p>One piece of housekeeping before we start. In the team races, each team's best finishers are scored by their finishing positions, and the lowest total wins. Since 2017 the best three athletes score; before that, it was the best four. That change turns out to matter, and we'll come back to it.</p></div>
+
+    <div class="prose"><h2>It feels like we're winning more…</h2></div>
+    <div class="prose"><p>It certainly feels to any fan of Irish athletics like our teams have been doing particularly well at Eurocross in recent years. Is that true, or have we simply been spoiled by one very good day in a field?</p></div>
+
+    <figure class="chart-block">
+      <h3>Ireland's team medals</h3>
+      <p class="sub">Every team medal won by Ireland at the European Cross Country Championships, one coin per medal and labelled by race (Sr = senior, M = men, W = women). The shaded years are those since 2019; years without a medal are left blank. Hover or tap a medal to see the scoring athletes.</p>
+      <div id="euro-team-legend"></div>
+      <div id="euro-team-chart"></div>
+    </figure>
+
+    <figure class="chart-block">
+      <h3>Ireland's individual medals</h3>
+      <p class="sub">Every individual medal won by an Irish athlete. Hover or tap a medal for details.</p>
+      <div id="euro-indiv-legend"></div>
+      <div id="euro-indiv-chart"></div>
+    </figure>
+
+    <div class="prose"><p>Looking at these charts, it is hard to be anything but impressed. In the 25 championships before 2019, Ireland came home with a medal from 12 of them. Since then, we have done it six times out of six. The tally is 19 medals in six championships, against 13 in the 25 before; that is more medals in the last six than in the previous 25 combined. The high point came in 2022, when we took home five.</p></div>
+    <div class="prose"><p>Medals are a blunt instrument, though. You either get one or you don't, and a team that finishes fourth, four points off the podium, looks exactly the same as one that finishes 14th. A fairer test is the average finishing position of a country's three best runners in each race.</p></div>
+
+    <figure class="chart-block">
+      <h3>Where does Ireland sit among the rest?</h3>
+      <p class="sub">Average finishing position of each nation's three best runners across all the races (lower is better). Ireland is in green, with Great Britain, Spain and Norway also highlighted. Hover or tap a line for the numbers, and click a country code to highlight it.</p>
+      <div id="euro-avg-chart"></div>
+    </figure>
+
+    <div class="prose"><p>When we look at this average finishing position, we see quite a bit more nuance, it appears that this trend in medals that we see since 2019 actually started as a general upward trend significantly earlier, around 2015, with a pretty clear upward trend since then, with a particularly noticeable spike the year that we hosted, 2021, followed by a slight decline and recovery again in 2025. </p></div>
+    <div class="prose"><p>Among the other countries, the continued excellence of the British team stands out, while Jakob Ingebrigtsen's absence in 2025 has sorely hurt the Norwegian team's average finishing position. </p></div>
+
+    <div class="prose"><h2>…so what has changed?</h2></div>
+    <div class="prose"><p>Some of this will be a much better athlete pipeline, some of it will be better coaching and more professionalism, and some of it will be a few genuinely exceptional individuals. But there is another candidate worth checking. In 2017, the number of athletes to score in a team dropped from four to three.</p></div>
+    <div class="prose"><p>The idea was to help smaller countries, which often have three very good athletes and then a gap. If our recent success started sometime between 2015 and 2019, it would be reasonable to wonder whether the rule change has been doing some of the work. So I rescored every race since 2017 as if nothing had changed, with the best four athletes counting in each team.</p></div>
+
+    <figure class="chart-block">
+      <h3>The medals Ireland would have won with four to score</h3>
+      <p class="sub">Irish team medals as they happened (above) and as they would have been with four to score (below), from the year the rule changed. A dashed ring means no medal. Same finishing places, rescored. Hover or tap a coin to see the team.</p>
+      <div id="euro-rules-legend"></div>
+      <div id="euro-rules-chart"></div>
+    </figure>
+
+    <div class="prose"><p>This very much surprised me: we would actually have done slightly better with four to score, (11 medals instead of 10). The rule was designed to help smaller countries with less depth to score, but it is certainly not at the root of our success.</p></div>
+
+    <div class="prose"><h2>A small country with a big country's depth</h2></div>
+    <div class="prose"><p>Perhaps one could even say that, despite our small population, we now look a lot more like a big country, at least in terms of the depth of our teams. You see this most clearly in the medal table since 2019, where Ireland ranks sixth (in contrast to 13th all time).</p></div>
+    <div class="prose"><p>Only Britain, Italy, Norway, France and Spain are ahead of us, and all of them, with the exception of Norway, have populations an order of magnitude larger than Ireland's. Norway, meanwhile, has Jakob Ingebrigtsen's five golds over the period, which is great for them but doesn't say much about the depth of their team. Just to note that if you were to score just Jakob Ingebrigtsen's individual medals as a country, then he would rank 6th on the medal table, between Spain and Ireland. It is also worth noting that we rank ahead of Belgium, Germany, the Netherlands and Turkey.</p></div>
+
+    <figure class="chart-block">
+      <h3>European Cross Country medal table, 2019–2025</h3>
+      <p class="sub">Every medal in the six championships since 2019 (13 gold, 13 silver and 13 bronze a year, counting individual, team and mixed relay medals), ranked by gold, then silver, then bronze. Nations level on all three share a rank.</p>
+      <div id="euro-table"></div>
+    </figure>
+
+    <div class="prose"><h2>Is there a home advantage?</h2></div>
+    <div class="prose"><p>What else might explain a good performance? There is one obvious candidate: hosting. Is there a significant boost for the host nation? Perhaps it is psychological, athletes running on home turf with the crowd behind them. Or perhaps it is simply that countries send better teams when they are hosting.</p></div>
+    <div class="prose"><p>To investigate, I compared each host nation's results in the year it hosted with the championships either side. For each nation, the question is whether it finished higher up the field when the championships came to town.</p></div>
+
+    <figure class="chart-block">
+      <h3>Do hosts do better?</h3>
+      <p class="sub">Each nation's finishing position in the year it hosted the championships, against the average of the championships either side. Position is the average place of a nation's three best runners in each race, divided by the size of the field, so lower is better; further right is better. Hover or tap a row for the numbers.</p>
+      <div id="euro-host-legend"></div>
+      <div id="euro-host-chart"></div>
+    </figure>
+
+    <div class="prose"><p>Perhaps unsurprisingly, hosting helps. Only six of the 30 hosts did worse than in the championships either side; all the rest improved. </p></div>
+    <div class="prose"><p>The most comical outlier on the chart is Bulgaria, who fielded only a U20 women's team in 2013, which finished mid-pack. In 2014, the year they hosted, they entered just two U20 teams, each of which finished very much towards the bottom of the field. Our own two turns as hosts, in 2009 and 2021, tell different stories: in 2021 we were a good deal better than in the years either side, while in 2009 we were about the same.</p></div>
+
+ 
+    <div class="prose"><h2>The ever-presents</h2></div>
+    <div class="prose"><p>While we are looking at this data, it may also be of some interest to see who it is that has pulled on the green vest most often. The answer will most likely surprise absolutely no one who is familiar with Irish athletics. </p></div>
+
+    <figure class="chart-block">
+      <h3>Most Euro XC appearances for Ireland</h3>
+      <p class="sub">Championships raced in any category, one dot per championship. Names are matched as published, so spelling variants are not merged, except Britton and McCormack.</p>
+      <div id="euro-appear"></div>
+    </figure>
+
+    <div class="prose"><p>Fionnuala McCormack's 18 appearances are almost twice anyone else's. This is an absolutely extraordinary achievement. She has appeared at the second most number of championships of any athlete, only one behind Ukraine's Serhiy Lebid.</p></div>
+
+
+    <div class="prose"><h2>What explains Irish success at Eurocross?</h2></div>
+    <div class="prose"><p>So, what have we learned? It is not the rule change, this is success that has been building for quite some time, for quite a few years indeed before it even started to result in medals. What is left is depth: more good athletes, in more races, running well on the same day.</p></div>
+    <div class="prose"><p>Which brings us back to that muddy field in 2021. It would have been easy to treat that day as a one-off, a spectacular afternoon of the sort you remember for years precisely because it doesn't come around often. Looking at the last six championships, it appears to have been the first of many.</p></div>
+    <div class="prose"><p>There is no guarantee that it lasts, of course. But for now, it is rather nice to have a problem like this one: working out why we keep winning.</p></div>
+
+    <div class="data-note">
+    <strong>Note on the data</strong>
+    <p>All results were taken from World Athletics. I have made every effort to ensure the dataset is as accurate as possible, but some errors may remain.</p>
+    <p>The championships began in 1994 as a senior-only event. A U20 race followed in 1996, and a U23 race in 2006: senior only in 1994 and 1995, senior and U20 from 1996 to 2005, and senior, U23 and U20 from 2006 onwards. Both of those first races were officially exhibition races. Wikipedia counts the 2006 U23 race but not the 1996 U20 race, which strikes me as inconsistent. I have included both, mostly because it seems a bit daft not to: they were all run in full, and if you excluded 2006 you would have athletes with a gap in their CV in the middle of their careers. It didn't hurt that Fionnuala McCormack won a silver medal there, either.</p>
+    <p>Four athletes scored in each team until 2016, and three from 2017 onwards. The one exception is the U20 race, where it was three until 2000.</p>
+    <p>I have not looked at the mixed relay, mostly because it was only introduced in 2017 and partly my distance runner bias meaning that I frankly don't care about it that much. The exception is the medal table, which counts relay medals like any other.</p>
+    <p>As with the national cross-country data, I have tried to account for name changes due to marriage. I have done this only for the Irish athletes, not for every European athlete.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>© 2026 Run the Numbers</span>
+      <a href="https://www.instagram.com/runthenumbers.ie/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/>
+        </svg>
+        Instagram
+      </a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="charts.js"></script>
+  <script src="euroxc-data.js"></script>
+  <script src="euroxc-rules-data.js"></script>
+  <script src="euroxc-avg-data.js"></script>
+  <script src="euroxc-appearances-data.js"></script>
+  <script src="euroxc_charts.js"></script>
+  <script>
+    RTN.euroMedalLegend(document.getElementById('euro-team-legend'));
+    RTN.euroMedalTimeline(document.getElementById('euro-team-chart'), XC_EURO_MEDALS, {
+      event: 'team',
+      aria: 'Ireland team medals at the European Cross Country Championships, by year'
+    });
+    RTN.euroMedalLegend(document.getElementById('euro-indiv-legend'));
+    RTN.euroMedalTimeline(document.getElementById('euro-indiv-chart'), XC_EURO_MEDALS, {
+      event: 'individual',
+      aria: 'Ireland individual medals at the European Cross Country Championships, by year'
+    });
+    RTN.euroMedalTable(document.getElementById('euro-table'), XC_EURO_TABLE, {
+      highlight: 'IRL',
+      caption: 'European Cross Country Championships medal table, 2019 to 2025'
+    });
+    RTN.euroMedalLegend(document.getElementById('euro-rules-legend'));
+    RTN.euroRulesChart(document.getElementById('euro-rules-chart'), XC_EURO_RULES, {
+      from: 2017,
+      aria: 'Irish team medals as they happened and with four to score from 2017, by year'
+    });
+    RTN.euroAvgChart(document.getElementById('euro-avg-chart'), XC_EURO_AVG, { highlight: ['IRL', 'GBR', 'ESP', 'NOR'] });
+    RTN.euroAppearances(document.getElementById('euro-appear'), XC_EURO_APPEARANCES, { aria: 'Irish runners with the most European Cross Country appearances' });
+    RTN.euroHostLegend(document.getElementById('euro-host-legend'));
+    RTN.euroHostChart(document.getElementById('euro-host-chart'), XC_EURO_HOST, { highlight: 'IRL' });
+  </script>
+</body>
+</html>
